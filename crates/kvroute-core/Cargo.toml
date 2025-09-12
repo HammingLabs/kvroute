@@ -1,0 +1,35 @@
+[package]
+name = "kvroute-core"
+description = "Pure-Rust KV-cache prefix-affinity Radix tree, structural/entropy cascade verifier, and online Primal-Dual SLA/budget controller"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jsonschema.workspace = true
+lru.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+smallvec.workspace = true
+thiserror.workspace = true
+tokenizers.workspace = true
+xxhash-rust.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "core_bench"
+harness = false
