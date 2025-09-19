@@ -1,0 +1,20 @@
+[package]
+name = "kvroute-config"
+description = "Typed YAML configuration schema, cross-field validator, and atomic reload wrapper for kvroute"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+arc-swap.workspace = true
+kvroute-core.workspace = true
+serde.workspace = true
+serde_yaml.workspace = true
+thiserror.workspace = true

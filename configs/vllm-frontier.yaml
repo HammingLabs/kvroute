@@ -1,0 +1,63 @@
+server:
+  listen_addr: "0.0.0.0:8080"
+  metrics_addr: "0.0.0.0:9090"
+  max_inflight_requests: 1024
+  request_timeout_secs: 120
+  expose_debug_headers: true
+
+fast_pools:
+  - id: "qwen3-32b-pool"
+    model_aliases: ["qwen3-32b", "default-chat"]
+    tokenizer_path: null
+    chat_template: "chatml"
+    kv_block_size: 16
+    strict_parity: false
+    parity_check_interval_secs: 300
+    radix_max_nodes_per_shard: 4096
+    cost_per_1m_input_tokens_usd: 0.12
+    cost_per_1m_output_tokens_usd: 0.30
+    replicas:
+      - id: "vllm-gpu-0"
+        base_url: "http://10.0.1.10:8000"
+        kv_block_capacity: 16384
+        max_inflight: 64
+      - id: "vllm-gpu-1"
+        base_url: "http://10.0.1.11:8000"
+        kv_block_capacity: 16384
+        max_inflight: 64
+
+strong_backends:
+  - id: "frontier-primary"
+    base_url: "https://api.openai.com"
+    api_key_env: "OPENAI_API_KEY"
+    model: "gpt-4.1"
+    cost_per_1m_input_tokens_usd: 2.00
+    cost_per_1m_output_tokens_usd: 8.00
+    max_inflight: 128
+
+cascade:
+  enabled: true
+  streaming_mode: "speculative_buffer"
+  top_logprobs: 5
+  entropy_p90_weight: 0.5
+  probe_max_tokens: 32
+  probe_max_bytes: 32768
+  probe_max_ms: 250
+  full_buffer_max_bytes: 1048576
+  strict_schema_verify: true
+  escalate_on_missing_logprobs: false
+
+controller:
+  target_avg_cost_usd_per_req: 0.0045
+  target_ttft_sla_ms: 850.0
+  target_ttft_violation_rate: 0.05
+  direct_strong_enabled: false
+  step_size_cost: 0.15
+  step_size_sla: 0.25
+  step_size_replica_load: 0.10
+  lambda_cost_max: 50.0
+  lambda_sla_max: 50.0
+  theta_min: 0.10
+  theta_max: 0.92
+  quality_gap_max: 1.0
+  quality_curve_exponent: 1.5
