@@ -1,0 +1,19 @@
+[package]
+name = "kvroute-metrics"
+description = "Prometheus metrics registry and structured tracing setup for kvroute"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+prometheus.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
