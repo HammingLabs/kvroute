@@ -1,0 +1,33 @@
+[package]
+name = "kvroute-proxy"
+description = "Async hyper v1 + tower OpenAI-compatible HTTP/SSE reverse proxy with KV-aware and Primal-Dual cascading"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+futures-util.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+kvroute-config.workspace = true
+kvroute-core.workspace = true
+kvroute-metrics.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+kvroute-sim.workspace = true

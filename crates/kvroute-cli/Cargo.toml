@@ -1,0 +1,31 @@
+[package]
+name = "kvroute-cli"
+description = "CLI entrypoint for kvroute: serve, validate, sim, and bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "kvroute"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+kvroute-config.workspace = true
+kvroute-core.workspace = true
+kvroute-metrics.workspace = true
+kvroute-proxy.workspace = true
+kvroute-sim.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true

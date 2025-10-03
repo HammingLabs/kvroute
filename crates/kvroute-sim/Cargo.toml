@@ -1,0 +1,31 @@
+[package]
+name = "kvroute-sim"
+description = "Deterministic multi-replica HBM KV-cache discrete-event simulator and live loopback HTTP/SSE mock vLLM cluster"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+csv.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
+kvroute-config.workspace = true
+kvroute-core.workspace = true
+lru.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
