@@ -46,9 +46,9 @@ impl Default for PrimalDualParams {
             target_ttft_sla_ms: 850.0,
             target_ttft_violation_rate: 0.05,
             direct_strong_enabled: false,
-            step_size_cost: 0.15,
-            step_size_sla: 0.25,
-            step_size_replica_load: 0.10,
+            step_size_cost: 0.025,
+            step_size_sla: 0.08,
+            step_size_replica_load: 0.06,
             lambda_cost_max: 50.0,
             lambda_sla_max: 50.0,
             mu_replica_max: 25.0,
@@ -240,14 +240,17 @@ impl PrimalDualController {
             let util_now = (cand.inflight_requests as f64) / (cand.max_inflight.max(1) as f64);
             let miss_load = (f64::from(miss) + 16.0) / 4096.0;
 
-            // Normalized cost penalty + SLA penalty + replica anti-herding load penalty
-            // Plus a tiny direct TTFT tie-breaker so even when lambda_sla == 0, warm prefixes win!
-            let ttft_tiebreak = 0.05 * (pred_ttft / self.params.target_ttft_sla_ms.max(1.0));
+            // Normalized cost penalty + SLA penalty + replica anti-herding load penalty +
+            // cluster HBM miss-compute externality (prevents spilling a warm prefix to a cold
+            // replica and thrashing its HBM cache just to save a few ms of transient queue wait).
+            let ttft_term = 0.45 * (pred_ttft / self.params.target_ttft_sla_ms.max(1.0));
+            let miss_externality = 0.26 * miss_load;
             let u_r = 0.80
                 - lambda_cost * (fast_cost_usd.0 / budget_scale)
-                - (lambda_sla + 0.25) * v_hat
-                - (mu_r + 0.15) * (util_now + 0.25 * miss_load)
-                - ttft_tiebreak;
+                - (lambda_sla + 0.30) * v_hat
+                - (mu_r + 0.03) * util_now
+                - miss_externality
+                - ttft_term;
 
             if u_r > best_fast_u {
                 best_fast_u = u_r;
