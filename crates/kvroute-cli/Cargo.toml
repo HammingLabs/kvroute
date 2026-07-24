@@ -19,7 +19,11 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+bytes.workspace = true
 clap.workspace = true
+http-body-util.workspace = true
+hyper.workspace = true
+hyper-util.workspace = true
 kvroute-config.workspace = true
 kvroute-core.workspace = true
 kvroute-metrics.workspace = true
