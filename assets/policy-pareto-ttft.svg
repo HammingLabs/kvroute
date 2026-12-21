@@ -50,10 +50,10 @@
   <circle cx="186.8" cy="112.8" r="5.2" fill="#d97706"/>
   <text x="210" y="103" font-size="10" fill="#b45309">cascade-rr (2.51s p99)</text>
 
-  <line x1="189" y1="123" x2="206" y2="146" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="189" y1="123" x2="206" y2="160" stroke="#2563eb" stroke-width="1.2"/>
   <circle cx="184.4" cy="117.5" r="7.2" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
-  <text x="210" y="149" font-size="10.5" font-weight="700" fill="#1d4ed8">kvroute-joint (-65.8% cost)</text>
-  <text x="210" y="162" font-size="9.4" fill="#1d4ed8">$0.00435 · 97.23% · 1.10s p99</text>
+  <text x="210" y="163" font-size="10.5" font-weight="700" fill="#1d4ed8">kvroute-joint (-65.8% cost)</text>
+  <text x="210" y="176" font-size="9.4" fill="#1d4ed8">$0.00435 · 97.23% · 1.10s p99</text>
 
   <!-- RIGHT PANEL: p95 and p99 TTFT Comparison -->
   <rect x="468" y="48" width="428" height="270" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
