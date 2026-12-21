@@ -70,13 +70,13 @@ Every number below is produced directly by `./benchmarks/run_benchmarks.sh` on t
 
 ![W1 Cost vs Quality Pareto and Tail TTFT Comparison](assets/policy-pareto-ttft.svg)
 
-| Policy | Avg Cost | Pass Rate | p50 TTFT | p95 TTFT | p99 TTFT | SLA Viol | Prefix Hit |
+| Policy | Avg Cost | Pass Rate | p50 (ms) | p95 (ms) | p99 (ms) | SLA Viol | Prefix Hit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `frontier-only` | $0.01272 | 98.53% | 481.3 ms | 605.5 ms | 617.2 ms | 0.00% | 0.0% |
-| `fast-only-rr` | $0.00131 | 83.21% | 593.7 ms | 1621.8 ms | 2451.7 ms | 25.53% | 50.0% |
-| `prefix-only-local` | $0.00131 | 83.21% | 155.2 ms | 1157.6 ms | 1998.9 ms | 9.55% | 80.0% |
-| `cascade-rr` | $0.00445 | 97.74% | 651.0 ms | 1710.3 ms | 2509.5 ms | 31.98% | 50.0% |
-| **`kvroute-joint`** | **$0.00435** | **97.23%** | **242.0 ms** | **844.6 ms** | **1095.3 ms** | **4.87%** | **71.5%** |
+| `frontier-only` | $0.01272 | 98.53% | 481.3 | 605.5 | 617.2 | 0.00% | 0.0% |
+| `fast-only-rr` | $0.00131 | 83.21% | 593.7 | 1621.8 | 2451.7 | 25.53% | 50.0% |
+| `prefix-only-local` | $0.00131 | 83.21% | 155.2 | 1157.6 | 1998.9 | 9.55% | 80.0% |
+| `cascade-rr` | $0.00445 | 97.74% | 651.0 | 1710.3 | 2509.5 | 31.98% | 50.0% |
+| **`kvroute-joint`** | **$0.00435** | **97.23%** | **242.0** | **844.6** | **1095.3** | **4.87%** | **71.5%** |
 
 On W1, `kvroute-joint` cuts spend by **65.8%** versus `frontier-only` within 1.30 percentage points of frontier pass rate, cuts p99 TTFT by **56.4%** versus `cascade-rr` and **45.2%** versus `prefix-only-local`, and tracks both the `$0.0045` cost ceiling (`$0.00435`) and the `5.0%` p95 SLA target (`4.87%`).
 
