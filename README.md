@@ -3,6 +3,7 @@
 **Joint KV-cache prefix-affinity and online Primal-Dual SLA/budget LLM cascade router in pure Rust.**
 
 [![CI](https://github.com/HammingLabs/kvroute/actions/workflows/ci.yml/badge.svg)](https://github.com/HammingLabs/kvroute/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/kvroute-cli.svg)](https://crates.io/crates/kvroute-cli)
 [![Release](https://img.shields.io/github/v/release/HammingLabs/kvroute)](https://github.com/HammingLabs/kvroute/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
@@ -121,9 +122,15 @@ When `cascade.strict_schema_verify: true` (the default), any streaming request c
 
 ## Quickstart (60 Seconds)
 
-### 1. Build or Download
+### 1. Install or Build
 
-Download a prebuilt binary from [GitHub Releases](https://github.com/HammingLabs/kvroute/releases), or build from source (Rust 1.82+):
+Install directly from [crates.io](https://crates.io/crates/kvroute-cli) or download a prebuilt binary from [GitHub Releases](https://github.com/HammingLabs/kvroute/releases):
+
+```bash
+cargo install kvroute-cli
+```
+
+Or build from source (Rust 1.82+):
 
 ```bash
 git clone https://github.com/HammingLabs/kvroute.git
