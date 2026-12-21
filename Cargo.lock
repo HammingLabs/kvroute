@@ -1129,7 +1129,11 @@ dependencies = [
 name = "kvroute-cli"
 version = "0.1.0"
 dependencies = [
+ "bytes",
  "clap",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
  "kvroute-config",
  "kvroute-core",
  "kvroute-metrics",
@@ -1208,6 +1212,7 @@ version = "0.1.0"
 dependencies = [
  "bytes",
  "csv",
+ "futures-util",
  "http-body-util",
  "hyper",
  "hyper-util",
